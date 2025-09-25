@@ -27,6 +27,7 @@ final class User extends Authenticatable
 
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
+
     use Notifiable;
 
     /**
@@ -38,6 +39,11 @@ final class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function wallets()
+    {
+        return $this->hasMany(Wallet::class);
+    }
 
     /**
      * Get the attributes that should be cast.

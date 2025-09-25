@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Actions\User\CreateUserAction;
+use App\Enums\Currency;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 
@@ -28,4 +29,19 @@ test('throws validation exception if email is not unique', function () {
         'email' => $user->email,
         'password' => 'password',
     ]))->toThrow(ValidationException::class);
+});
+
+test('default wallet is created in NGN currency', function () {
+    $action = new CreateUserAction;
+
+    $user = $action->handle([
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+    ]);
+
+    expect($user->wallets)->toHaveCount(1);
+    expect($user->wallets->first()->currency)->toBe(Currency::NGN);
+    expect($user->wallets->first()->book_balance)->toBe(0);
+    expect($user->wallets->first()->available_balance)->toBe(0);
 });
