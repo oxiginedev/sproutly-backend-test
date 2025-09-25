@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\API\V1\Auth\LoginController;
+use App\Http\Controllers\API\V1\Auth\RegisterController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    Route::get('/', fn () => response()->json(['message' => 'API v1 is working']));
+
+    Route::post('auth/register', [RegisterController::class, 'store']);
+    Route::post('auth/login', [LoginController::class, 'store']);
 });
