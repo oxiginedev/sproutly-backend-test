@@ -37,6 +37,8 @@ final class PublishTransactionToKafka implements ShouldQueue
             Kafka::publish('brokers')
                 ->onTopic(KafkaTopic::TRANSACTIONS->value)
                 ->withMessage($message);
+
+            Log::info('Transaction published to kafka');
         } catch (Exception $exception) {
             Log::error('failed to publish message to kafka', [
                 'kafka-topic' => KafkaTopic::TRANSACTIONS,

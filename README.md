@@ -37,7 +37,7 @@ php artisan key:generate
 Start up docker
 
 ```bash
-./vendor/bin/sail up
+docker-compose up
 ```
 
 ## Documentation
