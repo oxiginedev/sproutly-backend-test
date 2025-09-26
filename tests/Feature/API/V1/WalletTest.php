@@ -10,11 +10,10 @@ test('user can retrieve wallet details', function () {
 
     Sanctum::actingAs($user);
 
-    $response = $this->getJson('/api/v1/wallets');
+    $response = $this->getJson(route('api.v1.wallets.index'));
 
     $response->assertOk()
         ->assertJsonStructure([
-            'message',
             'data' => [
                 '*' => [
                     'id',

@@ -21,12 +21,18 @@ final class TransactionController
     {
         $user = $request->user();
 
+        $perPage = $request->query('per_page', '20');
+        $page = $request->query('page', null);
+
         $transactions = Transaction::query()
             ->whereHas('sourceWallet', fn (Builder $query) => $query->where('user_id', $user->id))
             ->orWhereHas('destinationWallet', fn (Builder $query) => $query->where('user_id', $user->id))
             ->with('entries')
             ->latest()
-            ->simplePaginate(20);
+            ->simplePaginate(
+                perPage: $perPage,
+                page: $page,
+            );
 
         return TransactionResource::collection($transactions);
     }

@@ -13,8 +13,10 @@ test('wallet can be created', function () {
 
     expect($user->wallets)->toHaveCount(0);
 
-    $action = new CreateWalletAction();
+    $action = new CreateWalletAction;
     $action->handle($user, Currency::NGN);
+
+    $user->refresh();
 
     expect($user->wallets)->toHaveCount(1);
     expect($user->wallets)->each->toBeInstanceOf(Wallet::class);

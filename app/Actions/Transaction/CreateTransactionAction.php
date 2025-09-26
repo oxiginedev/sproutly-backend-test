@@ -7,6 +7,7 @@ namespace App\Actions\Transaction;
 use App\Enums\Currency;
 use App\Enums\TransactionEntryStatus;
 use App\Enums\TransactionEntryType;
+use App\Events\TransactionCreated;
 use App\Models\Transaction;
 use App\Models\Wallet;
 use Illuminate\Support\Facades\DB;
@@ -77,6 +78,8 @@ final class CreateTransactionAction
                 'narration' => $data['narration'] ?? null,
                 'status' => TransactionEntryStatus::PENDING,
             ]);
+
+            TransactionCreated::dispatch($transaction);
         });
     }
 }

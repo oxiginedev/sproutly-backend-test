@@ -7,17 +7,16 @@ use App\Models\User;
 test('user can login with valid credentials', function () {
     $user = User::factory()->create();
 
-    $response = $this->post(route('api.v1.auth.login'), [
+    $response = $this->postJson(route('api.v1.auth.login'), [
         'email' => $user->email,
         'password' => 'password',
     ]);
 
     $response->assertOk()
         ->assertJsonStructure([
-            'message',
             'data' => [
-                'user',
-                'access_token',
+                'token',
+                'type',
             ],
         ]);
 });
@@ -25,7 +24,7 @@ test('user can login with valid credentials', function () {
 test('user cannot login with invalid credentials', function () {
     $user = User::factory()->create();
 
-    $response = $this->post(route('api.v1.auth.login'), [
+    $response = $this->postJson(route('api.v1.auth.login'), [
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);

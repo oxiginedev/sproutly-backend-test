@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Actions\User\CreateUserAction;
 use App\Enums\Currency;
 use App\Models\User;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Database\UniqueConstraintViolationException;
 
 test('can create user', function () {
     $action = new CreateUserAction;
@@ -28,7 +28,7 @@ test('throws validation exception if email is not unique', function () {
         'name' => 'Another User',
         'email' => $user->email,
         'password' => 'password',
-    ]))->toThrow(ValidationException::class);
+    ]))->toThrow(UniqueConstraintViolationException::class);
 });
 
 test('default wallet is created in NGN currency', function () {
