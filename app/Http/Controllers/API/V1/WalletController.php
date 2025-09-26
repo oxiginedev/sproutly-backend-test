@@ -6,19 +6,16 @@ namespace App\Http\Controllers\API\V1;
 
 use App\Http\Resources\WalletResource;
 use App\Models\User;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 final class WalletController
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): AnonymousResourceCollection
     {
         /** @var User $user */
         $user = $request->user();
 
-        return response()->json([
-            'message' => 'Wallets retrieved',
-            'data' => WalletResource::collection($user->wallets),
-        ]);
+        return WalletResource::collection($user->wallets);
     }
 }

@@ -1,0 +1,49 @@
+POST http://localhost:8000/api/v1/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Adedaramola",
+    "email": "paranok1@gmail.com",
+    "password": "password"
+}
+
+###
+POST http://localhost:8000/api/v1/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "paranok@gmail.com",
+    "password": "password"
+}
+
+###
+GET http://localhost:8000/api/v1/wallets
+Authorization: Bearer 1|VnI74gZHSNxCCNuQ0g6VVskhcpLuQXVEEZB7y33c615cdb9f
+Accept: application/json
+
+###
+GET http://localhost:8000/api/v1/transactions
+Authorization: Bearer 1|VnI74gZHSNxCCNuQ0g6VVskhcpLuQXVEEZB7y33c615cdb9f
+Accept: application/json
+
+###
+POST http://localhost:8000/api/v1/transactions/export
+Authorization: Bearer 1|VnI74gZHSNxCCNuQ0g6VVskhcpLuQXVEEZB7y33c615cdb9f
+Accept: application/json
+
+###
+POST http://localhost:8000/api/v1/transactions
+Authorization: Bearer 1|VnI74gZHSNxCCNuQ0g6VVskhcpLuQXVEEZB7y33c615cdb9f
+Content-Type: application/json
+Accept: application/json
+
+{
+    "entry_type": "debit",
+    "transaction_type": "withdrawal",
+    "source_wallet_id": "01998448-b354-7207-adff-06e19c123ba6",
+    "amount": 5000,
+    "narration": "loan repayment",
+    "correlation_id": ""
+}

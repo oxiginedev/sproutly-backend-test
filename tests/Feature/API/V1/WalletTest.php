@@ -2,8 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Models\User;
+use Laravel\Sanctum\Sanctum;
+
 test('user can retrieve wallet details', function () {
-    $response = $this->get('/api/v1/wallets');
+    $user = User::factory()->create();
+
+    Sanctum::actingAs($user);
+
+    $response = $this->getJson('/api/v1/wallets');
 
     $response->assertOk()
         ->assertJsonStructure([

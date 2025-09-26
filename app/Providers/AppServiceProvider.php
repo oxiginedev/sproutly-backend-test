@@ -33,7 +33,7 @@ final class AppServiceProvider extends ServiceProvider
     public function configureModels(): void
     {
         Model::unguard();
-        Model::shouldBeStrict(! app()->isProduction());
+        Model::automaticallyEagerLoadRelationships();
     }
 
     private function configureCommands(): void

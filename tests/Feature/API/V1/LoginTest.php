@@ -7,7 +7,7 @@ use App\Models\User;
 test('user can login with valid credentials', function () {
     $user = User::factory()->create();
 
-    $response = $this->post('/api/v1/auth/login', [
+    $response = $this->post(route('api.v1.auth.login'), [
         'email' => $user->email,
         'password' => 'password',
     ]);
@@ -25,12 +25,12 @@ test('user can login with valid credentials', function () {
 test('user cannot login with invalid credentials', function () {
     $user = User::factory()->create();
 
-    $response = $this->post('/api/v1/auth/login', [
+    $response = $this->post(route('api.v1.auth.login'), [
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);
 
-    $response->assertUnprocessableEntity()
+    $response->assertUnprocessable()
         ->assertJsonStructure([
             'message',
             'errors' => [

@@ -14,11 +14,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('wallets', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('user_id')->constrained();
             $table->string('currency');
-            $table->unsignedInteger('book_balance');
-            $table->unsignedInteger('available_balance');
+            $table->unsignedBigInteger('book_balance');
+            $table->unsignedBigInteger('available_balance');
             $table->timestamps();
 
             $table->unique([

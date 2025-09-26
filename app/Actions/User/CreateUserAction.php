@@ -8,15 +8,11 @@ use App\Actions\Wallet\CreateWalletAction;
 use App\Enums\Currency;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rules\Password;
 
 final class CreateUserAction
 {
     public function handle(array $data): User
     {
-        $this->validate($data);
-
         return DB::transaction(function () use ($data): User {
             return tap(User::create([
                 'name' => $data['name'],
@@ -30,20 +26,5 @@ final class CreateUserAction
                 );
             });
         });
-    }
-
-    private function validate(array $data): void
-    {
-        Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'string',
-                'email:filter',
-                'max:255',
-                'unique:users,email',
-            ],
-            'password' => ['required', 'string', Password::default()],
-        ])->validate();
     }
 }

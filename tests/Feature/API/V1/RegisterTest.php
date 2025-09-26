@@ -29,7 +29,7 @@ test('registration requires name, email, and password', function () {
 
     $this->assertDatabaseCount('users', 0);
 
-    $response->assertUnprocessableEntity()
+    $response->assertUnprocessable()
         ->assertJsonStructure([
             'message',
             'errors' => [
@@ -51,7 +51,7 @@ test('new user cannot register with duplicate email', function () {
 
     $this->assertDatabaseCount('users', 1);
 
-    $response->assertUnprocessableEntity()
+    $response->assertUnprocessable()
         ->assertJsonStructure([
             'message',
             'errors' => [
